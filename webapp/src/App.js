@@ -128,7 +128,7 @@ const BalanceScreen = ({ openModal, openFilter }) => {
             <i className="fas fa-chevron-down" style={{ fontSize: '14px', marginLeft: '4px' }}></i>
           </div>
           <button className="icon-button">
-            <img src="/img/frame-7463.svg" alt="Scan QR" className="header-image-icon" />
+            <img src="%PUBLIC_URL%/img/frame-7463.svg" alt="Scan QR" className="header-image-icon" />
           </button>
         </header>
 
