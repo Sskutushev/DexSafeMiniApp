@@ -1,15 +1,15 @@
 {
   "files": {
-    "main.css": "/DexSafeMiniApp/static/css/main.c7783307.css",
-    "main.js": "/DexSafeMiniApp/static/js/main.7dd72379.js",
+    "main.css": "/DexSafeMiniApp/static/css/main.a572a005.css",
+    "main.js": "/DexSafeMiniApp/static/js/main.dea3015f.js",
     "static/js/453.630d3d02.chunk.js": "/DexSafeMiniApp/static/js/453.630d3d02.chunk.js",
     "index.html": "/DexSafeMiniApp/index.html",
-    "main.c7783307.css.map": "/DexSafeMiniApp/static/css/main.c7783307.css.map",
-    "main.7dd72379.js.map": "/DexSafeMiniApp/static/js/main.7dd72379.js.map",
+    "main.a572a005.css.map": "/DexSafeMiniApp/static/css/main.a572a005.css.map",
+    "main.dea3015f.js.map": "/DexSafeMiniApp/static/js/main.dea3015f.js.map",
     "453.630d3d02.chunk.js.map": "/DexSafeMiniApp/static/js/453.630d3d02.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.c7783307.css",
-    "static/js/main.7dd72379.js"
+    "static/css/main.a572a005.css",
+    "static/js/main.dea3015f.js"
   ]
 }
