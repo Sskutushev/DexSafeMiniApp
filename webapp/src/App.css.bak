@@ -12,9 +12,14 @@
 }
 
 .main-content {
-  flex-grow: 1;
+  flex: 1;
   overflow-y: auto;
-  padding-bottom: 80px; /* Оставляем место для нижней навигации */
+  /* padding-bottom удален */
+}
+
+.footer-wrapper {
+  padding: 0 10px 10px 10px;
+  background-color: #0D0D0D; /* Фон под панелью */
 }
 
 .screen-content {
@@ -49,7 +54,15 @@
   color: #50e2d8; /* ИСПРАВЛЕННЫЙ ЦВЕТ */
   cursor: pointer;
   padding: 8px;
-  font-size: 20px;
+  font-size: 24px; /* Уравниваем размер */
+  height: 24px; /* Уравниваем высоту */
+  display: flex;
+  align-items: center;
+}
+
+.header-image-icon {
+  width: 24px;
+  height: 24px;
 }
 
 .wallet-title {
@@ -169,18 +182,13 @@
 
 /* --- Нижняя навигация --- */
 .bottom-nav {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  max-width: 480px;
-  margin: 0 auto;
   display: flex;
   justify-content: space-around;
   background-color: #1A1A1A;
-  border-top: 1px solid #2a2a2a;
+  border: 1px solid #2a2a2a;
   padding: 8px 0;
-  z-index: 100; /* ИСПРАВЛЕНИЕ: Добавлен z-index */
+  border-radius: 16px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.5);
 }
 
 .nav-button {
@@ -338,3 +346,243 @@
 
 .transaction-amount .amount-получено { color: #50e2d8; }
 .transaction-amount .amount-отправлено { color: #cf6186; }
+
+/* --- Новый разделитель и кнопки на экране Баланс --- */
+.list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  position: relative;
+}
+
+.divider {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background-color: #2a2a2a;
+  z-index: -1;
+}
+
+.sort-button {
+  background-color: #0D0D0D;
+  color: #FFFFFF;
+  border: none;
+  padding-right: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.list-header .icon-button {
+  background-color: #0D0D0D;
+  padding-left: 8px;
+}
+
+/* --- Попап сортировки --- */
+.centered-overlay {
+  /* align-items и justify-content удалены для абсолютного позиционирования дочернего элемента */
+}
+
+.popup-content {
+  background-color: #1A1A1A;
+  border-radius: 16px;
+  padding: 16px;
+  width: 80%;
+  max-width: 300px;
+  border: 1px solid #2a2a2a;
+  position: absolute; /* Новый метод позиционирования */
+  top: 260px; /* Точный отступ сверху */
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.popup-title {
+  text-align: center;
+  font-size: 18px;
+  font-weight: 600;
+  margin: 0 0 16px 0;
+}
+
+.sort-options-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.sort-option-button {
+  background: none;
+  border: none;
+  color: #FFFFFF;
+  font-size: 16px;
+  padding: 12px 0;
+  text-align: center;
+  cursor: pointer;
+}
+
+.sort-option-button.active {
+  color: #50e2d8;
+}
+
+/* --- Панель фильтров --- */
+.modal-header .header-icon-button {
+    position: absolute;
+    left: 16px;
+    font-size: 20px;
+    color: #50e2d8;
+    background: none;
+    border: none;
+}
+
+.token-list-filter { display: flex; flex-direction: column; }
+
+.token-filter-item {
+  display: flex;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 1px solid #2a2a2a;
+}
+
+.token-filter-item:last-child { border-bottom: none; }
+
+.token-filter-item .token-name {
+  flex-grow: 1;
+  padding-left: 12px;
+}
+
+/* --- Кастомный переключатель (Switch) --- */
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 50px;
+  height: 28px;
+}
+
+.switch input { 
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #3a3b3d; /* Цвет выключенного состояния */
+  transition: .4s;
+}
+
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 20px;
+  width: 20px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: .4s;
+}
+
+input:checked + .slider {
+  background-color: #50e2d8; /* Цвет включенного состояния */
+}
+
+input:checked + .slider:before {
+  transform: translateX(22px);
+}
+
+.slider.round { border-radius: 34px; }
+.slider.round:before { border-radius: 50%; }
+
+
+/* --- Стили Модального Окна --- */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  align-items: flex-end; /* Прижимаем к низу */
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #1A1A1A;
+  width: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  padding: 16px;
+  animation: slide-up 0.3s ease-out;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+@keyframes slide-up {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
+
+.modal-header {
+  display: flex;
+  justify-content: center; /* Центрируем заголовок */
+  align-items: center;
+  position: relative;
+  padding-bottom: 16px;
+}
+
+.modal-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.modal-close-button {
+  position: absolute;
+  right: 0;
+  background: none;
+  border: none;
+  color: #50e2d8; /* Акцентный цвет */
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.modal-body {
+  overflow-y: auto;
+}
+
+.search-bar-container {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  width: 100%;
+  box-sizing: border-box;
+  background-color: #2a2a2a;
+  border: 1px solid #444;
+  border-radius: 10px;
+  padding: 12px 12px 12px 40px; /* Отступ для иконки */
+  color: #FFFFFF;
+  font-size: 16px;
+}
+
+.search-input::placeholder {
+  color: #8A8A8A;
+}
+
+.search-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #8A8A8A;
+}
+

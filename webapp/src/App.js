@@ -3,64 +3,181 @@ import './App.css';
 
 // --- ДАННЫЕ-ЗАГЛУШКИ ---
 const tokens = [
-  { name: 'Bitcoin', symbol: 'BTC', icon: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/btc.svg', price: '68,123.45', balanceUSD: '5,109.25' },
-  { name: 'Ethereum', symbol: 'ETH', icon: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/eth.svg', price: '3,789.12', balanceUSD: '1,515.65' },
-  { name: 'Tether', symbol: 'USDT', icon: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/usdt.svg', price: '1.00', balanceUSD: '731.83' },
+  { id: 1, name: 'Bitcoin', symbol: 'BTC', icon: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/btc.svg', price: '68,123.45', balanceUSD: '5,109.25', enabled: true },
+  { id: 2, name: 'Ethereum', symbol: 'ETH', icon: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/eth.svg', price: '3,789.12', balanceUSD: '1,515.65', enabled: true },
+  { id: 3, name: 'Tether', symbol: 'USDT', icon: 'https://raw.githubusercontent.com/spothq/cryptocurrency-icons/master/svg/color/usdt.svg', price: '1.00', balanceUSD: '731.83', enabled: false },
 ];
 
-// --- КОМПОНЕНТЫ ЭКРАНОВ ---
+// --- КОМПОНЕНТЫ ---
 
-const BalanceScreen = () => {
+const SortPopup = ({ show, onClose, setSortType, sortType }) => {
+  if (!show) return null;
+  const sortOptions = ['Баланс', 'Название', 'По изменению цены (%)'];
+
+  return (
+    <div className="modal-overlay centered-overlay" onClick={onClose}>
+      <div className="popup-content" onClick={e => e.stopPropagation()}>
+        <h3 className="popup-title">Сортировать</h3>
+        <div className="sort-options-list">
+          {sortOptions.map(option => (
+            <button 
+              key={option} 
+              className={`sort-option-button ${sortType === option ? 'active' : ''}`}
+              onClick={() => { setSortType(option); onClose(); }}
+            >
+              {option}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const FilterPanel = ({ show, onClose }) => {
+  if (!show) return null;
+
+  return (
+    <div className="modal-overlay" onClick={onClose}>
+      <div className="modal-content" onClick={e => e.stopPropagation()}>
+        <header className="modal-header">
+          <button className="header-icon-button"><i className="fas fa-plus"></i></button>
+          <h3>Токены</h3>
+          <button onClick={onClose} className="modal-close-button">Готово</button>
+        </header>
+        <div className="modal-body">
+          <div className="search-bar-container">
+            <i className="fas fa-search search-icon"></i>
+            <input type="text" placeholder="Поиск" className="search-input" />
+          </div>
+          <div className="token-list-filter">
+            {tokens.map(token => (
+              <div key={token.id} className="token-filter-item">
+                <img src={token.icon} alt={token.name} className="token-icon" />
+                <span className="token-name">{token.name}</span>
+                <label className="switch">
+                  <input type="checkbox" defaultChecked={token.enabled} />
+                  <span className="slider round"></span>
+                </label>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const ActionModal = ({ modalState, closeModal }) => {
+  if (!modalState.isOpen || modalState.type === 'filter') return null;
+
+  const titles = {
+    send: 'Отправить',
+    receive: 'Получить',
+    swap: 'Обмен',
+  };
+
+  return (
+    <div className="modal-overlay" onClick={closeModal}>
+      <div className="modal-content" onClick={e => e.stopPropagation()}>
+        <header className="modal-header">
+          <h3>{titles[modalState.type]}</h3>
+          <button onClick={closeModal} className="modal-close-button">Отменить</button>
+        </header>
+        <div className="modal-body">
+          <div className="search-bar-container">
+            <i className="fas fa-search search-icon"></i>
+            <input type="text" placeholder="Поиск" className="search-input" />
+          </div>
+          <div className="token-list">
+            {tokens.map(token => (
+              <div key={token.symbol} className="token-item">
+                <img src={token.icon} alt={token.name} className="token-icon" />
+                <div className="token-info">
+                  <span className="token-name">{token.name}</span>
+                  <span className="token-price">${token.price}</span>
+                </div>
+                <div className="token-balance">
+                  <span className="token-balance-usd">${token.balanceUSD}</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const BalanceScreen = ({ openModal, openFilter }) => {
+  const [showSort, setShowSort] = useState(false);
+  const [sortType, setSortType] = useState('Баланс');
+
   const btcPrice = 68123.45;
   const totalUSD = 7356.73;
   const totalBTC = (totalUSD / btcPrice).toFixed(8);
 
   return (
-    <div className="screen-content">
-      <header className="app-header">
-        <button className="icon-button"><i className="fas fa-wallet"></i></button>
-        <div className="wallet-title">
-          <span>Wallet 1</span>
-          <i className="fas fa-chevron-down" style={{ fontSize: '14px', marginLeft: '4px' }}></i>
-        </div>
-        <button className="icon-button"><i className="fas fa-qrcode"></i></button>
-      </header>
-
-      <div className="balance-section">
-        <h1 className="balance-usd">${totalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h1>
-        <p className="balance-btc">≈ {totalBTC} BTC</p>
-      </div>
-
-      <div className="action-buttons">
-        <div className="action-button">
-          <button className="action-icon-button"><i className="fas fa-arrow-up"></i></button>
-          <span>Отправить</span>
-        </div>
-        <div className="action-button">
-          <button className="action-icon-button"><i className="fas fa-arrow-down"></i></button>
-          <span>Получить</span>
-        </div>
-        <div className="action-button">
-          <button className="action-icon-button"><i className="fas fa-exchange-alt"></i></button>
-          <span>Обмен</span>
-        </div>
-      </div>
-
-      <div className="token-list">
-        {tokens.map(token => (
-          <div key={token.symbol} className="token-item">
-            <img src={token.icon} alt={token.name} className="token-icon" />
-            <div className="token-info">
-              <span className="token-name">{token.name}</span>
-              <span className="token-price">${token.price}</span>
-            </div>
-            <div className="token-balance">
-              <span className="token-balance-usd">${token.balanceUSD}</span>
-            </div>
+    <>
+      <SortPopup show={showSort} onClose={() => setShowSort(false)} setSortType={setSortType} sortType={sortType} />
+      <div className="screen-content">
+        <header className="app-header">
+          <button className="icon-button"><i className="fas fa-wallet"></i></button>
+          <div className="wallet-title">
+            <span>Wallet 1</span>
+            <i className="fas fa-chevron-down" style={{ fontSize: '14px', marginLeft: '4px' }}></i>
           </div>
-        ))}
+          <button className="icon-button">
+            <img src="/img/frame-7463.svg" alt="Scan QR" className="header-image-icon" />
+          </button>
+        </header>
+
+        <div className="balance-section">
+          <h1 className="balance-usd">${totalUSD.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</h1>
+          <p className="balance-btc">≈ {totalBTC} BTC</p>
+        </div>
+
+        <div className="action-buttons">
+          <div className="action-button">
+            <button onClick={() => openModal('send')} className="action-icon-button"><i className="fas fa-arrow-up"></i></button>
+            <span>Отправить</span>
+          </div>
+          <div className="action-button">
+            <button onClick={() => openModal('receive')} className="action-icon-button"><i className="fas fa-arrow-down"></i></button>
+            <span>Получить</span>
+          </div>
+          <div className="action-button">
+            <button onClick={() => openModal('swap')} className="action-icon-button"><i className="fas fa-exchange-alt"></i></button>
+            <span>Обмен</span>
+          </div>
+        </div>
+
+        <div className="list-header">
+          <div className="divider"></div>
+          <button className="sort-button" onClick={() => setShowSort(true)}>
+            {sortType} <i className="fas fa-chevron-down" style={{ fontSize: '12px' }}></i>
+          </button>
+          <button className="icon-button" onClick={openFilter}>
+            <i className="fas fa-sliders-h"></i>
+          </button>
+        </div>
+
+        <div className="token-list">
+          {tokens.filter(t => t.enabled).map(token => (
+            <div key={token.symbol} className="token-item">
+              <img src={token.icon} alt={token.name} className="token-icon" />
+              <div className="token-info">
+                <span className="token-name">{token.name}</span>
+                <span className="token-price">${token.price}</span>
+              </div>
+              <div className="token-balance">
+                <span className="token-balance-usd">${token.balanceUSD}</span>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
-    </div>
+    </>
   );
 };
 
@@ -77,7 +194,6 @@ const TransactionsScreen = () => {
 
   const filteredTransactions = allTransactions.filter(tx => {
     if (activeTab === 'Все') return true;
-    // Приводим к нижнему регистру для сравнения
     const tab_lower = activeTab.charAt(0).toLowerCase() + activeTab.slice(1);
     return tx.type === tab_lower;
   });
@@ -165,16 +281,19 @@ const SettingsScreen = () => {
   );
 };
 
-
 function App() {
   const [activeScreen, setActiveScreen] = useState('balance');
+  const [modalState, setModalState] = useState({ isOpen: false, type: null });
+
+  const openModal = (type) => setModalState({ isOpen: true, type });
+  const closeModal = () => setModalState({ isOpen: false, type: null });
 
   const renderScreen = () => {
     switch (activeScreen) {
       case 'transactions': return <TransactionsScreen />;
       case 'settings': return <SettingsScreen />;
       case 'balance':
-      default: return <BalanceScreen />;
+      default: return <BalanceScreen openModal={openModal} openFilter={() => openModal('filter')} />;
     }
   };
 
@@ -183,11 +302,15 @@ function App() {
       <main className="main-content">
         {renderScreen()}
       </main>
-      <footer className="bottom-nav">
-        <button className={`nav-button ${activeScreen === 'balance' ? 'active' : ''}`} onClick={() => setActiveScreen('balance')}><i className="fas fa-wallet"></i><span>Баланс</span></button>
-        <button className={`nav-button ${activeScreen === 'transactions' ? 'active' : ''}`} onClick={() => setActiveScreen('transactions')}><i className="fas fa-history"></i><span>Транзакции</span></button>
-        <button className={`nav-button ${activeScreen === 'settings' ? 'active' : ''}`} onClick={() => setActiveScreen('settings')}><i className="fas fa-cog"></i><span>Настройки</span></button>
-      </footer>
+      <div className="footer-wrapper">
+        <footer className="bottom-nav">
+          <button className={`nav-button ${activeScreen === 'balance' ? 'active' : ''}`} onClick={() => setActiveScreen('balance')}><i className="fas fa-wallet"></i><span>Баланс</span></button>
+          <button className={`nav-button ${activeScreen === 'transactions' ? 'active' : ''}`} onClick={() => setActiveScreen('transactions')}><i className="fas fa-history"></i><span>Транзакции</span></button>
+          <button className={`nav-button ${activeScreen === 'settings' ? 'active' : ''}`} onClick={() => setActiveScreen('settings')}><i className="fas fa-cog"></i><span>Настройки</span></button>
+        </footer>
+      </div>
+      <ActionModal modalState={modalState} closeModal={closeModal} />
+      <FilterPanel show={modalState.isOpen && modalState.type === 'filter'} onClose={closeModal} />
     </div>
   );
 }

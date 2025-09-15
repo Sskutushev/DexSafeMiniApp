@@ -5,7 +5,7 @@ const { Telegraf, Markup } = require('telegraf');
 
 const bot = new Telegraf(process.env.BOT_TOKEN);
 
-const WEB_APP_URL = 'https://google.com'; // ВРЕМЕННАЯ ЗАГЛУШКА
+const WEB_APP_URL = 'https://sskutushev.github.io/DexSafeMiniApp/';
 
 bot.start((ctx) => {
   ctx.reply(
